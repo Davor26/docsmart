@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automatisation pour cabinets comptables — David Photiade</title>
+  <meta name="description" content="Moins de stress, plus de temps pour vos clients. Automatisations sur mesure pour cabinets d'expertise comptable de moins de 10 personnes. Dès 499€.">
+
+  <meta property="og:title" content="Automatisation pour cabinets comptables — David Photiade">
+  <meta property="og:description" content="Jusqu'à 70% de temps gagné sur le traitement comptable. Pour les cabinets de moins de 10 personnes.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Calendly : styles du widget popup -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #faf7f0;
+      --bg-alt: #f3ecdb;
+      --bg-deep: #14182a;
+      --surface: #ffffff;
+      --ink: #14182a;
+      --ink-soft: #2c3148;
+      --text: #14182a;
+      --text-muted: #5a5d6b;
+      --text-light: #8e8d83;
+      --border: #e8e1cf;
+      --border-strong: #d6cdb4;
+      --accent: #b87543;
+      --accent-hover: #9a5f33;
+      --accent-soft: #f3e4cb;
+      --accent-deep: #6a3f1f;
+      --radius: 6px;
+      --radius-lg: 14px;
+      --max-width: 1180px;
+      --content-width: 760px;
+      --font-serif: "Fraunces", "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--text); text-decoration: none; }
+    img { max-width: 100%; height: auto; }
+    ::selection { background: var(--accent-soft); color: var(--ink); }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+    .eyebrow::before { content: "—"; margin-right: 10px; opacity: 0.6; }
+
+    .nav {
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 247, 240, 0.92);
+      backdrop-filter: saturate(180%) blur(8px);
+      -webkit-backdrop-filter: saturate(180%) blur(8px);
+    }
+    .nav-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px 32px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-brand {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-links a { font-size: 14px; font-weight: 500; color: var(--text-muted); transition: color 0.15s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-size: 13px; font-weight: 500;
+      padding: 9px 18px;
+      background: var(--ink);
+      color: var(--bg) !important;
+      border-radius: var(--radius);
+    }
+    .nav-cta:hover { background: var(--ink-soft); }
+
+    .hero { padding: 84px 32px 64px; }
+    .hero-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 60px;
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 28px;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); font-weight: 400; }
+    .hero p.lead {
+      font-size: 19px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      max-width: 540px;
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .hero-helper { font-size: 13px; color: var(--text-light); margin-top: 22px; }
+
+    .hero-visual {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      position: relative;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      top: -1px; left: 24px; right: 24px;
+      height: 3px;
+      background: var(--accent);
+      border-radius: 0 0 3px 3px;
+    }
+    .hero-visual-label {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    .hero-stat {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-stat:last-child { border-bottom: none; padding-bottom: 0; }
+    .hero-stat-label { font-size: 14px; color: var(--text-muted); }
+    .hero-stat-value {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+    .hero-stat-value small {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-left: 4px;
+      font-family: var(--font-sans);
+      font-weight: 400;
+    }
+
+    .trust-bar {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 28px 32px;
+    }
+    .trust-bar-inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      gap: 40px;
+    }
+    .trust-bar-label {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .trust-bar-logos {
+      display: flex; flex-wrap: wrap; gap: 36px; align-items: center;
+      color: var(--text-muted); font-size: 15px; font-weight: 500;
+    }
+    .trust-bar-logos span { opacity: 0.6; }
+
+    section { padding: 96px 32px; }
+    .section-inner { max-width: var(--max-width); margin: 0 auto; }
+    .section-inner.narrow { max-width: var(--content-width); }
+    .section-alt { background: var(--bg-alt); }
+    .section-header { margin-bottom: 56px; max-width: 640px; }
+    .section-header.center { margin-left: auto; margin-right: auto; text-align: center; }
+
+    h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .section-intro { font-size: 18px; color: var(--text-muted); line-height: 1.6; max-width: 600px; }
+
+    .problem-quote {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      font-style: italic;
+      border-left: 2px solid var(--accent);
+      padding-left: 28px;
+    }
+    .problem-quote p { margin-bottom: 14px; }
+    .problem-quote p:last-child {
+      margin-bottom: 0;
+      color: var(--text-muted);
+      font-style: normal;
+      font-family: var(--font-sans);
+      font-size: 18px;
+    }
+
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .benefit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 36px 28px 32px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+    .benefit-card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .benefit-number {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+      display: block;
+    }
+    .benefit-card h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .benefit-card p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .method-steps { display: grid; grid-template-columns: repeat(3, 1fr); }
+    .method-step {
+      padding: 32px 28px 32px 0;
+      border-right: 1px solid var(--border);
+    }
+    .method-step:last-child { border-right: none; padding-right: 0; }
+    .method-step:not(:first-child) { padding-left: 32px; }
+    .method-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent-deep);
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 500;
+      margin-bottom: 22px;
+    }
+    .method-step h3 {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 500;
+      line-height: 1.2;
+      margin-bottom: 12px;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+    }
+    .method-step p { font-size: 15px; color: var(--text-muted); line-height: 1.6; }
+
+    .testimonial {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 56px;
+      text-align: center;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .testimonial-mark {
+      font-family: var(--font-serif);
+      font-size: 80px;
+      line-height: 0.6;
+      color: var(--accent);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1.35;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      margin-bottom: 32px;
+      font-style: italic;
+    }
+    .testimonial-attribution { display: flex; align-items: center; justify-content: center; gap: 14px; }
+    .testimonial-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 16px; font-weight: 500;
+      color: var(--accent-deep);
+    }
+    .testimonial-name { text-align: left; font-size: 14px; }
+    .testimonial-name strong { font-weight: 500; color: var(--ink); display: block; }
+    .testimonial-name span { color: var(--text-muted); font-size: 13px; }
+    .testimonial-placeholder-note { margin-top: 24px; font-size: 12px; color: var(--text-light); font-style: italic; }
+
+    .about-grid { display: grid; grid-template-columns: 280px 1fr; gap: 64px; align-items: start; }
+    .about-photo {
+      aspect-ratio: 4/5;
+      background: var(--bg);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-light);
+      font-size: 13px;
+      font-style: italic;
+      text-align: center;
+      padding: 20px;
+    }
+    .about-content h2 { margin-bottom: 24px; }
+    .about-content p { font-size: 17px; line-height: 1.7; color: var(--text); margin-bottom: 18px; }
+    .about-content p:last-child { margin-bottom: 0; }
+    .about-signature {
+      margin-top: 28px;
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-style: italic;
+      color: var(--ink);
+    }
+
+    .pricing-card {
+      background: var(--ink);
+      color: var(--bg);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      max-width: 720px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: var(--accent);
+    }
+    .pricing-eyebrow {
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+    .pricing-title {
+      font-family: var(--font-serif);
+      font-size: 28px;
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 18px;
+      color: var(--bg);
+    }
+    .pricing-list { list-style: none; }
+    .pricing-list li {
+      font-size: 15px;
+      color: rgba(250, 247, 240, 0.78);
+      padding: 6px 0 6px 24px;
+      position: relative;
+      line-height: 1.5;
+    }
+    .pricing-list li::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 14px;
+      width: 12px; height: 1px;
+      background: var(--accent);
+    }
+    .pricing-side {
+      text-align: center;
+      border-left: 1px solid rgba(250, 247, 240, 0.15);
+      padding-left: 48px;
+    }
+    .pricing-amount {
+      font-family: var(--font-serif);
+      font-size: 56px;
+      font-weight: 400;
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--bg);
+      margin-bottom: 6px;
+    }
+    .pricing-amount sup { font-size: 24px; vertical-align: top; margin-left: 4px; color: var(--accent); }
+    .pricing-note { font-size: 12px; color: rgba(250, 247, 240, 0.5); margin-bottom: 20px; }
+
+    .faq-list { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
+    .faq-item { border-bottom: 1px solid var(--border); }
+    .faq-item summary {
+      padding: 26px 4px;
+      font-size: 17px;
+      font-weight: 500;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      color: var(--ink);
+    }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after {
+      content: "+";
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 400;
+      line-height: 1;
+      color: var(--accent);
+      transition: transform 0.2s;
+    }
+    .faq-item[open] summary::after { content: "−"; }
+    .faq-item summary:hover { color: var(--accent); }
+    .faq-answer { padding: 0 4px 26px; font-size: 16px; line-height: 1.65; color: var(--text-muted); max-width: 680px; }
+
+    .cta-section {
+      background: var(--bg-deep);
+      color: var(--bg);
+      padding: 96px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at top right, rgba(184, 117, 67, 0.12), transparent 60%);
+      pointer-events: none;
+    }
+    .cta-inner { max-width: 520px; margin: 0 auto; position: relative; text-align: center; }
+    .cta-inner .eyebrow { color: var(--accent); }
+    .cta-section h2 { color: var(--bg); margin-bottom: 14px; font-size: 38px; }
+    .cta-sub { font-size: 17px; color: rgba(250, 247, 240, 0.72); margin-bottom: 40px; line-height: 1.55; }
+    .signup-form { max-width: 440px; margin: 0 auto; text-align: left; }
+    .form-field { margin-bottom: 12px; }
+    .form-field input[type="text"],
+    .form-field input[type="email"] {
+      width: 100%;
+      padding: 15px 18px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid rgba(250, 247, 240, 0.18);
+      border-radius: var(--radius);
+      background: rgba(250, 247, 240, 0.05);
+      color: var(--bg);
+    }
+    .form-field input::placeholder { color: rgba(250, 247, 240, 0.4); }
+    .form-field input:focus { outline: none; border-color: var(--accent); background: rgba(250, 247, 240, 0.08); }
+    .form-consent {
+      display: flex;
+      gap: 12px;
+      margin: 18px 0 26px;
+      font-size: 13px;
+      color: rgba(250, 247, 240, 0.65);
+      line-height: 1.55;
+    }
+    .form-consent input[type="checkbox"] {
+      margin-top: 3px;
+      flex-shrink: 0;
+      width: 16px; height: 16px;
+      cursor: pointer;
+      accent-color: var(--accent);
+    }
+    .form-consent label { cursor: pointer; }
+    .form-consent a {
+      color: var(--bg);
+      text-decoration: underline;
+      text-decoration-color: rgba(250, 247, 240, 0.4);
+      text-underline-offset: 3px;
+    }
+    .cta-trust-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-top: 28px;
+      font-size: 12px;
+      color: rgba(250, 247, 240, 0.45);
+      flex-wrap: wrap;
+    }
+    .cta-trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+    .cta-trust-row svg { width: 14px; height: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--ink);
+      color: var(--bg);
+      border: 1px solid var(--ink);
+      padding: 15px 28px;
+      font-size: 15px;
+      font-weight: 500;
+      font-family: inherit;
+      border-radius: var(--radius);
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.05s, border-color 0.15s;
+    }
+    .btn:hover { background: var(--ink-soft); color: var(--bg); }
+    .btn:active { transform: scale(0.99); }
+    .btn-ghost { background: transparent; color: var(--ink); border: 1px solid var(--border-strong); }
+    .btn-ghost:hover { background: var(--surface); border-color: var(--ink); color: var(--ink); }
+    .btn-accent { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); color: var(--bg); }
+    .btn-block { width: 100%; }
+    .btn-ghost-light {
+      background: transparent;
+      color: var(--bg);
+      border: 1px solid rgba(250, 247, 240, 0.35);
+    }
+    .btn-ghost-light:hover {
+      background: rgba(250, 247, 240, 0.08);
+      border-color: rgba(250, 247, 240, 0.7);
+      color: var(--bg);
+    }
+    .pricing-or {
+      display: block;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.5;
+      margin: 14px 0;
+    }
+    .btn .arrow { width: 14px; height: 14px; transition: transform 0.15s; }
+    .btn:hover .arrow { transform: translateX(3px); }
+
+    .footer { border-top: 1px solid var(--border); padding: 56px 32px 36px; }
+    .footer-inner { max-width: var(--max-width); margin: 0 auto; }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: start;
+      padding-bottom: 32px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .footer-tagline { font-size: 14px; color: var(--text-muted); max-width: 340px; line-height: 1.55; }
+    .footer-contact { font-size: 14px; color: var(--text-muted); line-height: 1.7; text-align: right; }
+    .footer-contact a { color: var(--ink); }
+    .footer-contact a:hover { color: var(--accent); }
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-light);
+    }
+    .footer-links { display: flex; gap: 24px; list-style: none; }
+    .footer-links a { color: var(--text-muted); font-size: 13px; }
+    .footer-links a:hover { color: var(--ink); }
+
+    .sr-only {
+      position: absolute;
+      width: 1px; height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    .skip-link {
+      position: absolute;
+      top: -40px; left: 0;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 8px 16px;
+      border-radius: 0 0 var(--radius) 0;
+      z-index: 200;
+      font-size: 14px;
+    }
+    .skip-link:focus { top: 0; }
+
+    @media (max-width: 960px) {
+      .hero { padding: 56px 24px 48px; }
+      .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero h1 { font-size: 44px; }
+      .hero p.lead { font-size: 17px; }
+    }
+    @media (max-width: 880px) {
+      .benefits-grid { grid-template-columns: 1fr; gap: 14px; }
+      .benefit-card { padding: 28px 24px; }
+      .method-steps { grid-template-columns: 1fr; }
+      .method-step { border-right: none; border-bottom: 1px solid var(--border); padding: 28px 0 !important; }
+      .method-step:last-child { border-bottom: none; }
+    }
+    @media (max-width: 760px) {
+      .nav-inner { padding: 16px 20px; }
+      .nav-links { gap: 14px; }
+      .nav-links .hide-mobile { display: none; }
+      section { padding: 64px 24px; }
+      h2 { font-size: 32px; }
+      .section-header { margin-bottom: 40px; }
+      .problem-quote { font-size: 22px; padding-left: 20px; }
+      .problem-quote p:last-child { font-size: 16px; }
+      .testimonial { padding: 40px 28px; }
+      .testimonial-quote { font-size: 21px; }
+      .about-grid { grid-template-columns: 1fr; gap: 32px; }
+      .about-photo { max-width: 240px; margin: 0 auto; }
+      .pricing-card { grid-template-columns: 1fr; gap: 28px; padding: 36px 28px; }
+      .pricing-side { border-left: none; border-top: 1px solid rgba(250, 247, 240, 0.15); padding-left: 0; padding-top: 28px; }
+      .trust-bar-inner { grid-template-columns: 1fr; gap: 16px; text-align: center; justify-items: center; }
+      .trust-bar-logos { justify-content: center; gap: 20px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-contact { text-align: left; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 36px; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "David Photiade — Automatisation pour cabinets comptables",
+    "description": "Automatisations sur mesure pour cabinets d'expertise comptable de moins de 10 personnes.",
+    "email": "dphotiade@outlook.fr",
+    "areaServed": "FR",
+    "founder": { "@type": "Person", "name": "David Photiade" },
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "28 rue Racine",
+      "postalCode": "92120",
+      "addressLocality": "Montrouge",
+      "addressCountry": "FR"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <a href="#main" class="skip-link">Aller au contenu</a>
+
+  <header class="nav">
+    <div class="nav-inner">
+      <a href="/" class="nav-brand">David Photiade</a>
+      <nav>
+        <ul class="nav-links">
+          <li class="hide-mobile"><a href="#methode">Méthode</a></li>
+          <li class="hide-mobile"><a href="#offre">Offre</a></li>
+          <li class="hide-mobile"><a href="#a-propos">À propos</a></li>
+          <li><a href="#guide" class="nav-cta">Recevoir le guide</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div>
+          <span class="eyebrow">Automatisation pour experts-comptables</span>
+          <h1>Moins de stress, <em>plus de temps</em> pour vos clients.</h1>
+          <p class="lead">Jusqu'à 70 % de temps gagné sur le traitement des factures et des devis. Pour les cabinets de 1 à 10 personnes, installé sur vos outils actuels — sans bouleverser votre organisation.</p>
+          <div class="hero-actions">
+            <a href="#guide" class="btn">
+              Recevoir le guide gratuit
+              <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+            </a>
+            <a href="#methode" class="btn btn-ghost">Découvrir la méthode</a>
+          </div>
+          <p class="hero-helper">PDF de 12 pages — 7 automatisations à mettre en place cette semaine.</p>
+        </div>
+
+        <aside class="hero-visual" aria-label="Indicateurs clés">
+          <div class="hero-visual-label">Ce que vous gagnez</div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Temps économisé</span>
+            <span class="hero-stat-value">70<small>%</small></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Premier résultat</span>
+            <span class="hero-stat-value">4<small>sem.</small></span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Outils à apprendre</span>
+            <span class="hero-stat-value">0</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-label">Conformité</span>
+            <span class="hero-stat-value">RGPD</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="trust-bar">
+      <div class="trust-bar-inner">
+        <span class="trust-bar-label">Compatible avec</span>
+        <div class="trust-bar-logos">
+          <span>Pennylane</span>
+          <span>Cegid</span>
+          <span>ACD</span>
+          <span>Sage</span>
+          <span>EBP</span>
+          <span>Quadratus</span>
+        </div>
+      </div>
+    </div>
+
+    <section class="section-alt">
+      <div class="section-inner narrow">
+        <div class="section-header">
+          <span class="eyebrow">Le constat</span>
+          <h2>Le quotidien d'un cabinet sous l'eau.</h2>
+        </div>
+        <blockquote class="problem-quote">
+          <p>« Vos journées s'épuisent en saisie, pointage, relances. Les factures fournisseurs s'accumulent, les devis traînent, la rentabilité au dossier s'évapore. »</p>
+          <p>Pendant ce temps, vos clients attendent du conseil — pas de la ressaisie.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="methode">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">Les bénéfices</span>
+          <h2>Ce que mes automatisations changent.</h2>
+          <p class="section-intro">Trois leviers concrets, mesurables, qui s'additionnent sans ajouter de complexité dans votre organisation.</p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-number">01 — Productivité</span>
+            <h3>Moins de saisie,<br>plus de marge.</h3>
+            <p>Vos factures fournisseurs entrent dans votre logiciel toutes seules, classées et rapprochées. Vos équipes reprennent la main sur le conseil.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-number">02 — Réactivité</span>
+            <h3>Des devis envoyés<br>en trois clics.</h3>
+            <p>Modèles préremplis, envoi automatique, relances qui partent sans y penser. Vos clients reçoivent leurs devis le jour même.</p>
+          </article>
+
+          <article class="benefit-card">
+            <span class="benefit-number">03 — Continuité</span>
+            <h3>Aucun outil<br>à apprendre.</h3>
+            <p>L'automatisation se branche sur Pennylane, Cegid, ACD ou ce que vous utilisez déjà. Vos process restent les mêmes, l'effort manuel disparaît.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="section-inner">
+        <div class="section-header">
+          <span class="eyebrow">La méthode</span>
+          <h2>Trois étapes, pas plus.</h2>
+          <p class="section-intro">Une démarche cadrée, sans engagement caché, qui vous donne une vision claire dès la première rencontre.</p>
+        </div>
+
+        <div class="method-steps">
+          <div class="method-step">
+            <div class="method-step-num">I</div>
+            <h3>Diagnostic</h3>
+            <p>60 minutes pour comprendre votre organisation, vos outils et vos goulots prioritaires. Vous repartez avec une lecture honnête de votre situation.</p>
+          </div>
+          <div class="method-step">
+            <div class="method-step-num">II</div>
+            <h3>Plan chiffré</h3>
+            <p>Trois leviers d'automatisation classés par retour sur temps. Coût et calendrier précis. Vous décidez ce qui vaut d'être lancé.</p>
+          </div>
+          <div class="method-step">
+            <div class="method-step-num">III</div>
+            <h3>Installation</h3>
+            <p>Mise en place sur vos outils, formation de vos collaborateurs, documentation laissée en clair. Vous mesurez le gain dès la quatrième semaine.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-inner">
+        <div class="section-header center">
+          <span class="eyebrow">Ils ont libéré du temps</span>
+          <h2>La parole à ceux qui<br>ont déjà sauté le pas.</h2>
+        </div>
+
+        <figure class="testimonial">
+          <span class="testimonial-mark" aria-hidden="true">«</span>
+          <blockquote class="testimonial-quote">
+            Emplacement témoignage client à compléter — une phrase courte, chiffrée, qui décrit le gain concret obtenu dans le cabinet.
+          </blockquote>
+          <figcaption class="testimonial-attribution">
+            <div class="testimonial-avatar" aria-hidden="true">CC</div>
+            <div class="testimonial-name">
+              <strong>[Prénom Nom]</strong>
+              <span>[Fonction], [Cabinet], [Ville]</span>
+            </div>
+          </figcaption>
+          <p class="testimonial-placeholder-note">À remplacer par un témoignage client réel avant publication.</p>
+        </figure>
+      </div>
+    </section>
+
+    <section id="a-propos" class="section-alt">
+      <div class="section-inner">
+        <div class="about-grid">
+          <div class="about-photo" aria-label="Photo de David Photiade à venir">
+            Emplacement<br>portrait professionnel<br>à intégrer
+          </div>
+          <div class="about-content">
+            <span class="eyebrow">Qui je suis</span>
+            <h2>Un interlocuteur unique,<br>de bout en bout.</h2>
+            <p>J'installe des automatisations pour les cabinets d'expertise comptable qui veulent libérer leurs équipes des tâches répétitives. Pas de discours techno : je regarde votre organisation, j'identifie les goulots, je branche ce qu'il faut.</p>
+            <p>Vous gardez vos outils, vos process, vos clients. Vous récupérez du temps — et la documentation reste chez vous, transmissible à n'importe quel prestataire le jour où je m'arrête.</p>
+            <p class="about-signature">— David Photiade</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="offre">
+      <div class="section-inner">
+        <div class="section-header center">
+          <span class="eyebrow">L'offre de départ</span>
+          <h2>Commencez par un<br>diagnostic complet.</h2>
+          <p class="section-intro">Un cadre clair, un livrable concret, pas d'engagement caché. Si vous poursuivez ensemble, le montant est intégralement déduit de la mise en place.</p>
+        </div>
+
+        <div class="pricing-card">
+          <div>
+            <div class="pricing-eyebrow">Diagnostic + plan d'action</div>
+            <h3 class="pricing-title">Une lecture honnête<br>de votre cabinet.</h3>
+            <ul class="pricing-list">
+              <li>Appel de 60 minutes pour comprendre votre organisation actuelle</li>
+              <li>Cartographie écrite de vos 3 goulots prioritaires</li>
+              <li>Plan d'automatisation chiffré, classé par retour sur temps</li>
+              <li>Atelier de cadrage de 90 minutes pour valider les priorités</li>
+              <li>Document exploitable même si vous ne poursuivez pas avec moi</li>
+            </ul>
+          </div>
+          <div class="pricing-side">
+            <div class="pricing-amount">499<sup>€</sup></div>
+            <div class="pricing-note">prix de départ — déduit si vous poursuivez</div>
+            <a href="#guide" class="btn btn-accent btn-block">
+              Recevoir le guide d'abord
+              <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+            </a>
+            <span class="pricing-or">ou</span>
+            <button type="button" class="btn btn-ghost-light btn-block" onclick="openCalendly(); return false;">
+              Réserver mon diagnostic
+              <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="section-inner narrow">
+        <div class="section-header">
+          <span class="eyebrow">Questions fréquentes</span>
+          <h2>Vos questions,<br>nos réponses claires.</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>499 €, ça comprend quoi exactement ?</summary>
+            <div class="faq-answer">C'est le prix de départ : un diagnostic complet de votre cabinet, le plan d'automatisation chiffré et un atelier de cadrage. Si vous poursuivez, ce montant est déduit de la mise en place.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>On a déjà Pennylane ou Cegid, ça ne suffit pas ?</summary>
+            <div class="faq-answer">Ces outils sont excellents, mais ne couvrent pas tout : OCR fiable, rapprochement multi-formats, relances conditionnelles… c'est ce que je viens compléter, sans les remplacer.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Combien de temps avant un résultat mesurable ?</summary>
+            <div class="faq-answer">Premier gain visible sous 2 à 4 semaines, mesuré sur l'indicateur que vous choisissez : heures gagnées, délai de traitement, taux d'erreur.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Et la sécurité des données clients ?</summary>
+            <div class="faq-answer">Outils conformes RGPD, hébergés en Union européenne. Aucune donnée ne quitte votre périmètre sans contrat de sous-traitance signé.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Si vous arrêtez votre activité, on fait quoi ?</summary>
+            <div class="faq-answer">Tout est documenté en clair. Vos collaborateurs sont formés. Les outils utilisés sont standards du marché, repris par n'importe quel prestataire qualifié.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>C'est conçu pour les gros cabinets ?</summary>
+            <div class="faq-answer">Non. Calibré pour les structures de 1 à 10 personnes : mise en place rapide et coût proportionné à votre taille.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="guide" class="cta-section">
+      <div class="cta-inner">
+        <span class="eyebrow">Premier pas</span>
+        <h2>Recevez le guide.</h2>
+        <p class="cta-sub">7 automatisations à mettre en place cette semaine dans votre cabinet. Un PDF de 12 pages, livré par email, écrit pour les experts-comptables.</p>
+
+        <form class="signup-form" action="https://d0e25c38.sibforms.com/serve/MUIFABtiip6cGP4OR4ACWbPl8nRONckg9gjpVKKWStCY7ThhIylu--LUpSM3-_72n266PGWMp4QY8f-UuWf8jk06hzNaS_9Sthp2eKl3cCkRgHZRkxYITD4SE2QR5XU041p6l1gWRNGSArk5nEzVqk1ku9-jrXZngqqZ2zMwMpwRHa5sSi5mUl2aLzcuqP9W6q11QSpXIYPMEV0Tfw==" method="POST">
+          <div class="form-field">
+            <label for="prenom" class="sr-only">Prénom</label>
+            <input type="text" id="prenom" name="PRENOM" placeholder="Prénom" required>
+          </div>
+          <div class="form-field">
+            <label for="email" class="sr-only">Email</label>
+            <input type="email" id="email" name="EMAIL" placeholder="email" required>
+          </div>
+          <div class="form-consent">
+            <input type="checkbox" id="consent" name="OPT_IN" required>
+            <label for="consent">J'accepte que David Photiade utilise mon prénom et mon email pour m'envoyer le contenu demandé et une séquence de 3 emails de présentation de ses services. Je peux me désinscrire à tout moment. <a href="politique-confidentialite.html">En savoir plus</a>.</label>
+          </div>
+          <!-- Champs requis par Brevo : piège anti-bots + langue des messages -->
+          <input type="text" name="email_address_check" value="" style="display:none" aria-hidden="true" tabindex="-1" autocomplete="off">
+          <input type="hidden" name="locale" value="fr">
+
+          <button type="submit" class="btn btn-accent btn-block">
+            Recevoir le guide gratuit
+            <svg class="arrow" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
+          </button>
+        </form>
+
+        <div class="cta-trust-row">
+          <span><svg viewBox="0 0 14 14" fill="none" stroke="#b87543" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3 3 7-7"/></svg> Aucun spam</span>
+          <span><svg viewBox="0 0 14 14" fill="none" stroke="#b87543" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3 3 7-7"/></svg> Conforme RGPD</span>
+          <span><svg viewBox="0 0 14 14" fill="none" stroke="#b87543" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3 3 7-7"/></svg> Désinscription en 1 clic</span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div>
+          <span class="footer-brand">David Photiade</span>
+          <p class="footer-tagline">Automatisation sur mesure pour les cabinets d'expertise comptable de moins de 10 personnes.</p>
+        </div>
+        <div class="footer-contact">
+          David Photiade — micro-entreprise<br>
+          28 rue Racine, 92120 Montrouge<br>
+          <a href="mailto:dphotiade@outlook.fr">dphotiade@outlook.fr</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 David Photiade — SIRET 91815582100021</span>
+        <ul class="footer-links">
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="politique-confidentialite.html">Confidentialité</a></li>
+          <li><a href="#" onclick="if(window.openAxeptioCookies)openAxeptioCookies();return false;">Gérer mes cookies</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Calendly : script du widget popup -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+  <script>
+    var CALENDLY_URL = "https://calendly.com/dphotiade/30min";
+
+    function openCalendly() {
+      if (window.Calendly) {
+        Calendly.initPopupWidget({ url: CALENDLY_URL });
+      } else {
+        // Repli si le script Calendly n'est pas encore chargé
+        window.open(CALENDLY_URL, "_blank", "noopener");
+      }
+    }
+  </script>
+
+</body>
+</html>
